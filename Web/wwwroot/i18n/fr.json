@@ -1,5 +1,4 @@
 {
-  "Whose time the Live, Today, History and Limits pages show, and who receives extra time you give. All accounts adds everyone up.": "De quel compte les pages En direct, Aujourd'hui, Historique et Limites montrent le temps, et qui reçoit le temps supplémentaire que vous accordez. « Tous les comptes » additionne tout le monde.",
   "Extend PC Time": "Prolonger le temps PC",
   "Give a Windows account more total PC time today, on top of its daily allowance (the PC Time rule).": "Accordez à un compte Windows plus de temps PC au total aujourd'hui, en plus de sa limite quotidienne (la règle Temps PC).",
   "Add to the total time for today": "Ajouter au temps total d'aujourd'hui",
@@ -8,7 +7,6 @@
   "Add 30 minutes to today's total PC time of this account.": "Ajoute 30 minutes au temps PC total d'aujourd'hui de ce compte.",
   "Add 60 minutes to today's total PC time of this account.": "Ajoute 60 minutes au temps PC total d'aujourd'hui de ce compte.",
   "The Windows account this page is showing.": "Le compte Windows que cette page affiche.",
-  "Showing {name} only. Click the account again, or choose All accounts above, to add everyone up.": "Seul {name} est affiché. Cliquez de nouveau sur le compte, ou choisissez Tous les comptes ci-dessus, pour additionner tout le monde.",
   "Showing every account added up. Choose an account above, or click one below, to see only its time.": "Tous les comptes sont additionnés. Choisissez un compte ci-dessus, ou cliquez sur l'un d'eux ci-dessous, pour ne voir que son temps.",
   "Showing {name} only. Websites, shared groups and the hourly timeline still cover every account.": "Seul {name} est affiché. Les sites web, les groupes partagés et la chronologie par heure concernent toujours tous les comptes.",
   "Showing every account added up. Choose an account above to see only its time.": "Tous les comptes sont additionnés. Choisissez un compte ci-dessus pour ne voir que son temps.",
@@ -744,7 +742,6 @@
   "Tick the Windows accounts that app limits, groups, the schedule and homework mode do not apply to, for example your own. Their time is still recorded. PC Time and website rules are set separately.": "Cochez les comptes Windows auxquels ne s'appliquent ni les limites d'applications, ni les groupes, ni le planning, ni le mode devoirs, par exemple le vôtre. Leur temps reste enregistré. Le temps PC et les règles de sites web se règlent séparément.",
   "No Windows account is available (needs the GameHost service).": "Aucun compte Windows disponible (nécessite le service GameHost).",
   "Everyone shares this group, or it counts only one Windows account's own time.": "Tout le monde partage ce groupe, ou il ne compte que le temps propre d'un seul compte Windows.",
-  "All accounts": "Tous les comptes",
   "Viewing account": "Compte affiché",
   "Whose time the Live, Today and Limits pages show, and who receives extra time you give. All accounts shows the busiest account for each app.": "De quel compte les pages En direct, Aujourd'hui et Limites montrent le temps, et qui reçoit le temps supplémentaire que vous accordez. « Tous les comptes » affiche le compte le plus actif pour chaque application.",
   "The rule applies to everyone, or only to one Windows account (counted from that account's own browsing, and in force while it is the account at the screen).": "La règle s'applique à tout le monde, ou à un seul compte Windows (compté sur sa propre navigation, et en vigueur tant que ce compte est à l'écran).",
@@ -859,5 +856,19 @@
   "How the limits above are counted when the PC has several Windows accounts.": "Comment les limites ci-dessus sont comptées quand le PC a plusieurs comptes Windows.",
   "For the whole PC: a 1-hour limit is 1 hour for all accounts together. For each account: every account gets its own hour, counted from its own time. Extra time you give while it counts for the whole PC is shared.": "Pour tout le PC : une limite d'1 heure vaut 1 heure pour tous les comptes ensemble. Pour chaque compte : chaque compte a sa propre heure, comptée avec son propre temps. Le temps supplémentaire accordé tant que le décompte se fait pour tout le PC est partagé.",
   "Each account starts tomorrow, so nobody gets extra time today.": "Le décompte par compte commence demain, pour que personne n'ait de temps supplémentaire aujourd'hui.",
-  "A limit set here for one account replaces the shared limit for that app and always counts that account's own time. Groups, schedule rules and website rules can also be set for one account (choose it in their forms). Homework mode applies to everyone.": "Une limite définie ici pour un compte remplace la limite partagée pour cette application et compte toujours le temps propre à ce compte. Les groupes, les règles d'horaire et les règles de sites web peuvent aussi être définis pour un compte (choisissez-le dans leurs formulaires). Le mode devoirs s'applique à tous."
+  "A limit set here for one account replaces the shared limit for that app and always counts that account's own time. Groups, schedule rules and website rules can also be set for one account (choose it in their forms). Homework mode applies to everyone.": "Une limite définie ici pour un compte remplace la limite partagée pour cette application et compte toujours le temps propre à ce compte. Les groupes, les règles d'horaire et les règles de sites web peuvent aussi être définis pour un compte (choisissez-le dans leurs formulaires). Le mode devoirs s'applique à tous.",
+  "Whose time the Live, Today, History and Limits pages show, and who receives extra time you give. All (sum) adds everyone up.": "De quel compte les pages En direct, Aujourd'hui, Historique et Limites montrent le temps, et qui re├ºoit le temps suppl├⌐mentaire que vous accordez. ┬½ Tous (somme) ┬╗ additionne tout le monde.",
+  "Showing {name} only. Click the account again, or choose All (sum) above, to add everyone up.": "Seul {name} est affich├⌐. Cliquez de nouveau sur le compte, ou choisissez Tous (somme) ci-dessus, pour additionner tout le monde.",
+  "All (sum)": "Tous (somme)",
+  "Daily allowance, bedtime, breaks and lock for this account.": "Temps quotidien, heure du coucher, pauses et verrouillage de ce compte.",
+  "Limits, shared groups and extra time for this account.": "Limites, groupes partag├⌐s et temps suppl├⌐mentaire de ce compte.",
+  "Allowed hours for this account.": "Heures autoris├⌐es pour ce compte.",
+  "Blocked and limited websites for this account.": "Sites web bloqu├⌐s et limit├⌐s pour ce compte.",
+  "Choose an account above to see and change its own options: PC time, app limits, schedule and website limits.": "Choisissez un compte ci-dessus pour voir et modifier ses options : temps PC, limites d'applications, horaires et limites de sites web.",
+  "Options for {name}": "Options de {name}",
+  "PC time is used up today.": "Le temps PC d'aujourd'hui est ├⌐puis├⌐.",
+  "{time} of PC time left today.": "Il reste {time} de temps PC aujourd'hui.",
+  "No PC Time limit for this account.": "Ce compte n'a pas de limite de temps PC.",
+  "Showing the rules that apply to {name}: those for this account and those for everyone.": "R├¿gles qui s'appliquent ├á {name} : celles de ce compte et celles de tout le monde.",
+  "Showing every rule. Choose an account above to see only the rules that apply to it.": "Toutes les r├¿gles sont affich├⌐es. Choisissez un compte ci-dessus pour ne voir que celles qui s'y appliquent."
 }
