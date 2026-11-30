@@ -12,6 +12,7 @@
 body {
   margin: 0;
   min-height: 100vh;
+  padding: 14px 0;
   display: grid;
   place-items: center;
   font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
@@ -20,10 +21,8 @@ body {
 }
 .login-shell {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
-  width: min(920px, calc(100vw - 40px));
-  min-height: 510px;
+  display: block;
+  width: min(430px, calc(100vw - 28px));
   overflow: hidden;
   border: 1px solid #2b3531;
   border-radius: 14px;
@@ -35,7 +34,7 @@ body {
 .login-story {
   position: relative;
   overflow: hidden;
-  padding: 54px;
+  padding: 25px 28px;
   background: linear-gradient(145deg,#25271f 0%,#1c201c 55%,#171c1a 100%);
 }
 .login-story::before, .login-story::after {
@@ -48,14 +47,14 @@ body {
 .login-story::after { width: 230px; height: 230px; right: -90px; bottom: -95px; border-style: dashed; animation: story-orbit 24s linear infinite; }
 @keyframes story-orbit { to { transform: rotate(360deg); } }
 .story-brand { color: #f0a45d; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-.login-story h2 { max-width: 370px; margin: 92px 0 17px; color: #f1f1ec; font-size: 42px; font-weight: 560; line-height: 1.04; letter-spacing: -.045em; }
-.login-story p { max-width: 355px; color: #929b96; font-size: 14px; line-height: 1.65; }
-.story-status { display: flex; align-items: center; gap: 9px; margin-top: 42px; color: #aab3ae; font-size: 11px; font-weight: 650; }
+.login-story h2 { display: none; max-width: 370px; margin: 92px 0 17px; color: #f1f1ec; font-size: 42px; font-weight: 560; line-height: 1.04; letter-spacing: -.045em; }
+.login-story p { display: none; max-width: 355px; color: #929b96; font-size: 14px; line-height: 1.65; }
+.story-status { display: none; align-items: center; gap: 9px; margin-top: 42px; color: #aab3ae; font-size: 11px; font-weight: 650; }
 .story-status i { width: 7px; height: 7px; border-radius: 50%; background: #58bd83; box-shadow: 0 0 0 5px rgba(88,189,131,.09),0 0 18px rgba(88,189,131,.4); }
 .login {
   align-self: center;
   width: 100%;
-  padding: 58px;
+  padding: 34px 28px 38px;
   background: transparent;
 }
 .logo {
@@ -82,7 +81,8 @@ label {
 input, button {
   width: 100%;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 16px;
+  min-height: 44px;
   padding: 12px 14px;
 }
 input {
@@ -114,11 +114,13 @@ button:disabled {
   line-height: 1.4;
 }
 .message.error { color: #e1807b; }
-@media (max-width: 760px) {
-  .login-shell { display: block; width: min(430px,calc(100vw - 28px)); min-height: 0; }
-  .login-story { padding: 25px 28px; }
-  .login-story h2, .login-story p, .story-status { display: none; }
-  .login { padding: 34px 28px 38px; }
+@media (min-width: 761px) {
+  .login-shell { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr); width: min(920px, calc(100vw - 40px)); min-height: 510px; }
+  .login-story { padding: 54px; }
+  .login-story h2, .login-story p { display: block; }
+  .story-status { display: flex; }
+  .login { padding: 58px; }
+  input, button { font-size: 14px; min-height: 0; }
 }
 /* Light theme, chosen on the dashboard under Settings > Theme (dark is the default). */
 html[data-theme="light"] { color-scheme: light; }
