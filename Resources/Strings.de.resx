@@ -38,4 +38,5 @@
   <data name="PushAppClosed" xml:space="preserve"><value>{0} wurde wegen Zeitüberschreitung geschlossen.</value></data>
   <data name="PushScheduleClosed" xml:space="preserve"><value>{0} wurde durch Zeitplanregel geschlossen.</value></data>
   <data name="PushTestMessage" xml:space="preserve"><value>Push-Benachrichtigungen funktionieren.</value></data>
+  <data name="Understood" xml:space="preserve"><value>Verstanden</value></data>
 </root>

@@ -26,16 +26,21 @@ internal static class NativeMethods
     internal const int SW_MINIMIZE = 6;
 }
 
+/// <summary>
+/// Full-screen notice that stays up until the user clicks the "Understood" button.
+/// </summary>
 public class WarningPopup : Form
 {
     private readonly Label _messageLabel;
     private readonly Label _countdownLabel;
     private readonly Label _detailLabel;
+    private readonly Button _okButton;
     private readonly System.Windows.Forms.Timer _timer;
     private readonly System.Windows.Forms.Timer _checkTimer;
     private readonly string _processName;
     private readonly string _appName;
     private readonly string _closingTemplate;
+    private readonly string _closedTemplate;
     private readonly string _closingNowText;
     private int _secondsRemaining;
 
@@ -48,36 +53,29 @@ public class WarningPopup : Form
         string detail = "",
         string closingTemplate = "Closing {app} in {seconds} seconds...",
         string closedTemplate = "{app} was closed.",
-        string closingNowText = "Closing...")
+        string closingNowText = "Closing...",
+        string okText = "Understood")
     {
         _secondsRemaining = totalSeconds;
         _processName = processName;
         _appName = appName;
         _closingTemplate = closingTemplate;
+        _closedTemplate = closedTemplate;
         _closingNowText = closingNowText;
 
         FormBorderStyle = FormBorderStyle.None;
-        StartPosition = FormStartPosition.CenterScreen;
+        StartPosition = FormStartPosition.Manual;
+        Bounds = Screen.PrimaryScreen?.Bounds ?? new Rectangle(0, 0, 1280, 720);
         TopMost = true;
         ShowInTaskbar = false;
-        Width = 420;
-        Height = 170;
         BackColor = Color.FromArgb(30, 30, 46);
-        Opacity = 0.95;
-
-        var panel = new Panel
-        {
-            Dock = DockStyle.Fill,
-            Padding = new Padding(20)
-        };
 
         _messageLabel = new Label
         {
             Text = string.IsNullOrWhiteSpace(reason) ? message : reason,
             ForeColor = Color.FromArgb(255, 200, 100),
-            Font = new Font("Segoe UI", 16, FontStyle.Bold),
-            Dock = DockStyle.Top,
-            Height = 45,
+            Font = new Font("Segoe UI", 40, FontStyle.Bold),
+            Dock = DockStyle.Fill,
             TextAlign = ContentAlignment.MiddleCenter
         };
 
@@ -87,7 +85,7 @@ public class WarningPopup : Form
                 ? FormatCountdown(totalSeconds)
                 : FormatTemplate(closedTemplate, 0),
             ForeColor = Color.White,
-            Font = new Font("Segoe UI", 20, FontStyle.Bold),
+            Font = new Font("Segoe UI", 28, FontStyle.Bold),
             Dock = DockStyle.Fill,
             TextAlign = ContentAlignment.MiddleCenter
         };
@@ -96,19 +94,48 @@ public class WarningPopup : Form
         {
             Text = string.IsNullOrWhiteSpace(detail) ? message : detail,
             ForeColor = Color.FromArgb(190, 190, 205),
-            Font = new Font("Segoe UI", 10, FontStyle.Regular),
-            Dock = DockStyle.Bottom,
-            Height = 36,
+            Font = new Font("Segoe UI", 18, FontStyle.Regular),
+            Dock = DockStyle.Fill,
             TextAlign = ContentAlignment.MiddleCenter
         };
 
-        panel.Controls.Add(_detailLabel);
-        panel.Controls.Add(_countdownLabel);
-        panel.Controls.Add(_messageLabel);
-        Controls.Add(panel);
+        _okButton = new Button
+        {
+            Text = okText,
+            Size = new Size(260, 70),
+            Anchor = AnchorStyles.None,
+            FlatStyle = FlatStyle.Flat,
+            BackColor = Color.FromArgb(255, 200, 100),
+            ForeColor = Color.FromArgb(30, 30, 46),
+            Font = new Font("Segoe UI", 18, FontStyle.Bold),
+            Cursor = Cursors.Hand
+        };
+        _okButton.FlatAppearance.BorderSize = 0;
+        _okButton.Click += (_, _) => Close();
+        AcceptButton = _okButton;
+
+        var layout = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 1,
+            RowCount = 6
+        };
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 140));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 100));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 140));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 100));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+        layout.Controls.Add(_messageLabel, 0, 1);
+        layout.Controls.Add(_countdownLabel, 0, 2);
+        layout.Controls.Add(_detailLabel, 0, 3);
+        layout.Controls.Add(_okButton, 0, 4);
+        Controls.Add(layout);
 
         _timer = new System.Windows.Forms.Timer { Interval = 1000 };
 
+        // The popup stays up after the app is gone; it only updates the status text.
         _checkTimer = new System.Windows.Forms.Timer { Interval = 2000 };
         _checkTimer.Tick += (s, e) =>
         {
@@ -116,7 +143,7 @@ public class WarningPopup : Form
             {
                 _checkTimer.Stop();
                 _timer.Stop();
-                Close();
+                _countdownLabel.Text = FormatTemplate(_closedTemplate, 0);
             }
         };
         _checkTimer.Start();
@@ -126,10 +153,9 @@ public class WarningPopup : Form
             if (_secondsRemaining <= 0)
             {
                 _timer.Stop();
-                _countdownLabel.Text = _closingNowText;
-                var closeTimer = new System.Windows.Forms.Timer { Interval = 2000 };
-                closeTimer.Tick += (_, __) => { closeTimer.Stop(); Close(); };
-                closeTimer.Start();
+                _countdownLabel.Text = string.IsNullOrEmpty(_processName)
+                    ? FormatTemplate(_closedTemplate, 0)
+                    : _closingNowText;
             }
             else
             {
@@ -137,15 +163,7 @@ public class WarningPopup : Form
             }
         };
         if (totalSeconds > 0)
-        {
             _timer.Start();
-        }
-        else
-        {
-            var closeTimer = new System.Windows.Forms.Timer { Interval = 7000 };
-            closeTimer.Tick += (_, __) => { closeTimer.Stop(); Close(); };
-            closeTimer.Start();
-        }
     }
 
     private static bool IsProcessRunning(string processName)
@@ -184,17 +202,12 @@ public class WarningPopup : Form
             }
         }
 
-        var screen = Screen.PrimaryScreen?.WorkingArea;
-        if (screen.HasValue)
-        {
-            Left = (screen.Value.Width - Width) / 2;
-            Top = screen.Value.Height - Height - 60;
-        }
         TopMost = true;
         NativeMethods.SetWindowPos(Handle, NativeMethods.HWND_TOPMOST, 0, 0, 0, 0,
             NativeMethods.SWP_NOMOVE | NativeMethods.SWP_NOSIZE | NativeMethods.SWP_SHOWWINDOW);
         BringToFront();
         Activate();
+        _okButton.Focus();
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
@@ -202,18 +215,5 @@ public class WarningPopup : Form
         _checkTimer.Stop();
         _timer.Stop();
         base.OnFormClosing(e);
-    }
-
-    protected override void OnKeyDown(KeyEventArgs e)
-    {
-        if (e.KeyCode == Keys.Escape)
-            Close();
-        base.OnKeyDown(e);
-    }
-
-    protected override void OnClick(EventArgs e)
-    {
-        Close();
-        base.OnClick(e);
     }
 }

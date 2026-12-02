@@ -38,4 +38,5 @@
   <data name="PushAppClosed" xml:space="preserve"><value>{0} se cerró debido al límite de tiempo.</value></data>
   <data name="PushScheduleClosed" xml:space="preserve"><value>{0} se cerró por regla de horario.</value></data>
   <data name="PushTestMessage" xml:space="preserve"><value>Las notificaciones push están funcionando.</value></data>
+  <data name="Understood" xml:space="preserve"><value>Entendido</value></data>
 </root>

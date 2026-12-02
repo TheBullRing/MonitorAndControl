@@ -38,4 +38,5 @@
   <data name="PushAppClosed" xml:space="preserve"><value>{0} было закрыто из-за превышения лимита времени.</value></data>
   <data name="PushScheduleClosed" xml:space="preserve"><value>{0} было закрыто по правилу расписания.</value></data>
   <data name="PushTestMessage" xml:space="preserve"><value>Push-уведомления работают.</value></data>
+  <data name="Understood" xml:space="preserve"><value>Понятно</value></data>
 </root>

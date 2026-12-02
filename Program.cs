@@ -741,7 +741,8 @@ internal static class Program
                 detail,
                 closingTemplate = Localization.Text("ClosingInSeconds", language),
                 closedTemplate = Localization.Text("WasClosed", language),
-                closingNowText = Localization.Text("ClosingNow", language)
+                closingNowText = Localization.Text("ClosingNow", language),
+                okText = Localization.Text("Understood", language)
             });
             var b64 = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(json));
             Process.Start(new ProcessStartInfo

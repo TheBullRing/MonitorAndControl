@@ -31,6 +31,9 @@ static class Program
             var closingNowText = root.TryGetProperty("closingNowText", out var cn)
                 ? cn.GetString() ?? "Closing..."
                 : "Closing...";
+            var okText = root.TryGetProperty("okText", out var ok)
+                ? ok.GetString() ?? "Understood"
+                : "Understood";
 
             Application.Run(new WarningPopup(
                 appName,
@@ -41,7 +44,8 @@ static class Program
                 detail,
                 closingTemplate,
                 closedTemplate,
-                closingNowText));
+                closingNowText,
+                okText));
         }
         catch (Exception ex)
         {

@@ -38,4 +38,5 @@
   <data name="PushAppClosed" xml:space="preserve"><value>{0} was closed due to time limit.</value></data>
   <data name="PushScheduleClosed" xml:space="preserve"><value>{0} was closed by schedule rule.</value></data>
   <data name="PushTestMessage" xml:space="preserve"><value>Push notifications are working.</value></data>
+  <data name="Understood" xml:space="preserve"><value>Understood</value></data>
 </root>
