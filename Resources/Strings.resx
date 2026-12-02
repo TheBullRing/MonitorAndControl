@@ -39,4 +39,7 @@
   <data name="PushScheduleClosed" xml:space="preserve"><value>{0} was closed by schedule rule.</value></data>
   <data name="PushTestMessage" xml:space="preserve"><value>Push notifications are working.</value></data>
   <data name="Understood" xml:space="preserve"><value>Understood</value></data>
+  <data name="AskParentMoreTime" xml:space="preserve"><value>Ask my parent for more time</value></data>
+  <data name="MoreTimeAsked" xml:space="preserve"><value>Request sent to your parent</value></data>
+  <data name="ParentIsHere" xml:space="preserve"><value>My parent is here</value></data>
 </root>

@@ -39,4 +39,7 @@
   <data name="PushScheduleClosed" xml:space="preserve"><value>{0} a été fermé par une règle de planification.</value></data>
   <data name="PushTestMessage" xml:space="preserve"><value>Les notifications push fonctionnent.</value></data>
   <data name="Understood" xml:space="preserve"><value>Compris</value></data>
+  <data name="AskParentMoreTime" xml:space="preserve"><value>Demander plus de temps à mes parents</value></data>
+  <data name="MoreTimeAsked" xml:space="preserve"><value>Demande envoyée à tes parents</value></data>
+  <data name="ParentIsHere" xml:space="preserve"><value>Mes parents sont là</value></data>
 </root>

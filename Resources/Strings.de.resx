@@ -39,4 +39,7 @@
   <data name="PushScheduleClosed" xml:space="preserve"><value>{0} wurde durch Zeitplanregel geschlossen.</value></data>
   <data name="PushTestMessage" xml:space="preserve"><value>Push-Benachrichtigungen funktionieren.</value></data>
   <data name="Understood" xml:space="preserve"><value>Verstanden</value></data>
+  <data name="AskParentMoreTime" xml:space="preserve"><value>Eltern um mehr Zeit bitten</value></data>
+  <data name="MoreTimeAsked" xml:space="preserve"><value>Anfrage an deine Eltern gesendet</value></data>
+  <data name="ParentIsHere" xml:space="preserve"><value>Meine Eltern sind hier</value></data>
 </root>

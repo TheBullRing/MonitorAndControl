@@ -34,6 +34,18 @@ static class Program
             var okText = root.TryGetProperty("okText", out var ok)
                 ? ok.GetString() ?? "Understood"
                 : "Understood";
+            MoreTimeOptions? moreTime = null;
+            if (root.TryGetProperty("moreTime", out var mt) && mt.ValueKind == JsonValueKind.Object)
+            {
+                string Text(string name, string fallback) =>
+                    mt.TryGetProperty(name, out var v) ? v.GetString() ?? fallback : fallback;
+                moreTime = new MoreTimeOptions(
+                    mt.TryGetProperty("canAsk", out var ca) && ca.ValueKind == JsonValueKind.True,
+                    Text("askText", "Ask my parent for more time"),
+                    Text("askSentText", "Request sent to your parent"),
+                    Text("parentHereText", "My parent is here"),
+                    Text("dashboardUrl", ""));
+            }
 
             Application.Run(new WarningPopup(
                 appName,
@@ -45,7 +57,8 @@ static class Program
                 closingTemplate,
                 closedTemplate,
                 closingNowText,
-                okText));
+                okText,
+                moreTime));
         }
         catch (Exception ex)
         {

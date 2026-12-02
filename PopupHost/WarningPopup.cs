@@ -54,7 +54,8 @@ public class WarningPopup : Form
         string closingTemplate = "Closing {app} in {seconds} seconds...",
         string closedTemplate = "{app} was closed.",
         string closingNowText = "Closing...",
-        string okText = "Understood")
+        string okText = "Understood",
+        MoreTimeOptions? moreTime = null)
     {
         _secondsRemaining = totalSeconds;
         _processName = processName;
@@ -99,20 +100,50 @@ public class WarningPopup : Form
             TextAlign = ContentAlignment.MiddleCenter
         };
 
-        _okButton = new Button
-        {
-            Text = okText,
-            Size = new Size(260, 70),
-            Anchor = AnchorStyles.None,
-            FlatStyle = FlatStyle.Flat,
-            BackColor = Color.FromArgb(255, 200, 100),
-            ForeColor = Color.FromArgb(30, 30, 46),
-            Font = new Font("Segoe UI", 18, FontStyle.Bold),
-            Cursor = Cursors.Hand
-        };
-        _okButton.FlatAppearance.BorderSize = 0;
+        _okButton = CreateButton(okText, Color.FromArgb(255, 200, 100), Color.FromArgb(30, 30, 46));
         _okButton.Click += (_, _) => Close();
         AcceptButton = _okButton;
+
+        var buttons = new FlowLayoutPanel
+        {
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = false,
+            Anchor = AnchorStyles.None,
+            BackColor = Color.Transparent
+        };
+        buttons.Controls.Add(_okButton);
+
+        if (moreTime != null)
+        {
+            // Parent away: the child asks and the parent gets a notification.
+            if (moreTime.CanAsk)
+            {
+                var askButton = CreateButton(moreTime.AskText, Color.FromArgb(60, 60, 90), Color.White);
+                askButton.Click += (_, _) =>
+                {
+                    askButton.Enabled = false;
+                    askButton.Text = moreTime.AskSentText;
+                    // DeviceMon reads this line from our standard output and alerts the parent.
+                    Console.Out.WriteLine(MoreTimeOptions.RequestSignal);
+                    Console.Out.Flush();
+                };
+                buttons.Controls.Add(askButton);
+            }
+
+            // Parent here: open the dashboard on this PC. The notice closes so it does not cover the browser.
+            if (IsLocalDashboardUrl(moreTime.DashboardUrl))
+            {
+                var parentButton = CreateButton(moreTime.ParentHereText, Color.FromArgb(60, 60, 90), Color.White);
+                parentButton.Click += (_, _) =>
+                {
+                    try { Process.Start(new ProcessStartInfo(moreTime.DashboardUrl) { UseShellExecute = true }); }
+                    catch { /* the notice still closes; the parent can open the dashboard by hand */ }
+                    Close();
+                };
+                buttons.Controls.Add(parentButton);
+            }
+        }
 
         var layout = new TableLayoutPanel
         {
@@ -130,7 +161,7 @@ public class WarningPopup : Form
         layout.Controls.Add(_messageLabel, 0, 1);
         layout.Controls.Add(_countdownLabel, 0, 2);
         layout.Controls.Add(_detailLabel, 0, 3);
-        layout.Controls.Add(_okButton, 0, 4);
+        layout.Controls.Add(buttons, 0, 4);
         Controls.Add(layout);
 
         _timer = new System.Windows.Forms.Timer { Interval = 1000 };
@@ -165,6 +196,29 @@ public class WarningPopup : Form
         if (totalSeconds > 0)
             _timer.Start();
     }
+
+    private static Button CreateButton(string text, Color back, Color fore)
+    {
+        var button = new Button
+        {
+            Text = text,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            MinimumSize = new Size(260, 70),
+            Padding = new Padding(16, 0, 16, 0),
+            Margin = new Padding(12, 0, 12, 0),
+            FlatStyle = FlatStyle.Flat,
+            BackColor = back,
+            ForeColor = fore,
+            Font = new Font("Segoe UI", 16, FontStyle.Bold),
+            Cursor = Cursors.Hand
+        };
+        button.FlatAppearance.BorderSize = 0;
+        return button;
+    }
+
+    private static bool IsLocalDashboardUrl(string url) =>
+        Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttp && uri.IsLoopback;
 
     private static bool IsProcessRunning(string processName)
     {
@@ -216,4 +270,12 @@ public class WarningPopup : Form
         _timer.Stop();
         base.OnFormClosing(e);
     }
+}
+
+/// <summary>The "ask for more time" buttons of a limit notice.</summary>
+public sealed record MoreTimeOptions(
+    bool CanAsk, string AskText, string AskSentText, string ParentHereText, string DashboardUrl)
+{
+    /// <summary>Line written to standard output when the child asks; DeviceMon reads it.</summary>
+    public const string RequestSignal = "request-time";
 }

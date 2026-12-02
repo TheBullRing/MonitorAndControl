@@ -39,4 +39,7 @@
   <data name="PushScheduleClosed" xml:space="preserve"><value>{0} было закрыто по правилу расписания.</value></data>
   <data name="PushTestMessage" xml:space="preserve"><value>Push-уведомления работают.</value></data>
   <data name="Understood" xml:space="preserve"><value>Понятно</value></data>
+  <data name="AskParentMoreTime" xml:space="preserve"><value>Попросить родителей о дополнительном времени</value></data>
+  <data name="MoreTimeAsked" xml:space="preserve"><value>Запрос отправлен родителям</value></data>
+  <data name="ParentIsHere" xml:space="preserve"><value>Родители рядом</value></data>
 </root>

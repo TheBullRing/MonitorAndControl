@@ -654,7 +654,8 @@ internal static class Program
                 Localization.Text("DailyLimitReached", language),
                 string.IsNullOrWhiteSpace(warningMsg) ? Localization.Text("LimitReachedMessage", language, appName) : warningMsg,
                 detail,
-                language);
+                language,
+                canAskParent: await _db.GetSettingAsync("TimeRequestAlertsEnabled", "true") == "true");
         }
         catch (Exception ex)
         {
@@ -724,13 +725,17 @@ internal static class Program
         string reason,
         string message,
         string detail,
-        string language)
+        string language,
+        bool? canAskParent = null)
     {
         try
         {
             var popupPath = GetPopupHostPath();
             if (string.IsNullOrEmpty(popupPath)) return;
 
+            // A limit notice (canAskParent set) offers "ask my parent" (an alert goes out, unless request alerts are off)
+            // and "my parent is here" (opens the dashboard).
+            var offerMoreTime = canAskParent.HasValue;
             var json = System.Text.Json.JsonSerializer.Serialize(new
             {
                 appName,
@@ -742,21 +747,58 @@ internal static class Program
                 closingTemplate = Localization.Text("ClosingInSeconds", language),
                 closedTemplate = Localization.Text("WasClosed", language),
                 closingNowText = Localization.Text("ClosingNow", language),
-                okText = Localization.Text("Understood", language)
+                okText = Localization.Text("Understood", language),
+                moreTime = offerMoreTime ? new
+                {
+                    canAsk = canAskParent == true,
+                    askText = Localization.Text("AskParentMoreTime", language),
+                    askSentText = Localization.Text("MoreTimeAsked", language),
+                    parentHereText = Localization.Text("ParentIsHere", language),
+                    dashboardUrl = PushSender.BuildLink($"http://localhost:{DashboardServer.Port}", "live") ?? ""
+                } : null
             });
             var b64 = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(json));
-            Process.Start(new ProcessStartInfo
+            var popup = Process.Start(new ProcessStartInfo
             {
                 FileName = popupPath,
                 Arguments = b64,
                 UseShellExecute = false,
                 WindowStyle = ProcessWindowStyle.Hidden,
-                CreateNoWindow = true
+                CreateNoWindow = true,
+                RedirectStandardOutput = offerMoreTime
             });
+            if (offerMoreTime && popup != null)
+            {
+                popup.OutputDataReceived += (_, e) =>
+                {
+                    if (e.Data == "request-time") _ = RequestMoreTimeAsync(appName);
+                };
+                popup.BeginOutputReadLine();
+            }
         }
         catch (Exception ex)
         {
             Logger.Instance.Error($"Failed to launch warning popup for {appName}: {ex.Message}");
+        }
+    }
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, DateTime> _moreTimeAskedAt = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The child pressed "ask my parent for more time" on a limit notice: tell the parent (at most once per app per 15 min).</summary>
+    private static async Task RequestMoreTimeAsync(string appName)
+    {
+        try
+        {
+            var now = DateTime.UtcNow;
+            if (_moreTimeAskedAt.TryGetValue(appName, out var last) && now - last < TimeSpan.FromMinutes(15)) return;
+            _moreTimeAskedAt[appName] = now;
+            if (_parentReportService == null) return;
+            if (!await _parentReportService.ReportAppTimeRequestAsync(Environment.UserName, appName))
+                _moreTimeAskedAt.TryRemove(appName, out _);
+        }
+        catch (Exception ex)
+        {
+            Logger.Instance.Error($"Failed to send the request for more time on {appName}: {ex.Message}");
         }
     }
 

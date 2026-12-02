@@ -39,4 +39,7 @@
   <data name="PushScheduleClosed" xml:space="preserve"><value>{0} se cerró por regla de horario.</value></data>
   <data name="PushTestMessage" xml:space="preserve"><value>Las notificaciones push están funcionando.</value></data>
   <data name="Understood" xml:space="preserve"><value>Entendido</value></data>
+  <data name="AskParentMoreTime" xml:space="preserve"><value>Pedir más tiempo a mis padres</value></data>
+  <data name="MoreTimeAsked" xml:space="preserve"><value>Petición enviada a tus padres</value></data>
+  <data name="ParentIsHere" xml:space="preserve"><value>Mis padres están aquí</value></data>
 </root>

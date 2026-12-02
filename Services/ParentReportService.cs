@@ -125,6 +125,13 @@ public sealed class ParentReportService : IDisposable
         catch (Exception ex) { Logger.Instance.Error($"Remote PIN lockout check failed: {ex.Message}"); }
     }
 
+    /// <summary>The child asked for more time on an app that hit its limit. The parent extends it on the Live page.</summary>
+    public Task<bool> ReportAppTimeRequestAsync(string account, string appName) => SendTamperAlertAsync(
+        "app_time_request",
+        $"{account} asked for more time on {appName} on {Environment.MachineName}. " +
+        "To approve, open the dashboard, go to Live and extend the app time.",
+        ignoreSwitch: true, label: "Request");
+
     /// <summary>Tells the parent about newly installed programs (sent even when tamper alerts are off).</summary>
     public Task<bool> ReportNewAppsAsync(string message) => SendTamperAlertAsync("new_app", message, ignoreSwitch: true, label: "Notice");
 
