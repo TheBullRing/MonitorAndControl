@@ -883,5 +883,7 @@
   "Add this many minutes to the chosen app's allowance for today (1-240). Press Enter or Add.": "Ajouter ce nombre de minutes au temps d'aujourd'hui de l'application choisie (1-240). Appuyez sur Entrée ou Ajouter.",
   "Add the minutes typed in the box to the chosen app's allowance for today.": "Ajouter les minutes saisies dans la case au temps d'aujourd'hui de l'application choisie.",
   "Add this many minutes to today's total PC time of this account (1-240). Press Enter or Add.": "Ajouter ce nombre de minutes au temps total du PC aujourd'hui pour ce compte (1-240). Appuyez sur Entrée ou Ajouter.",
-  "Add the minutes typed in the box to today's total PC time of this account.": "Ajouter les minutes saisies dans la case au temps total du PC aujourd'hui pour ce compte."
+  "Add the minutes typed in the box to today's total PC time of this account.": "Ajouter les minutes saisies dans la case au temps total du PC aujourd'hui pour ce compte.",
+  "Extra time is shared by every account while limits count for the whole PC.": "Le temps supplémentaire est partagé par tous les comptes tant que les limites comptent pour tout le PC.",
+  "Limits for everyone count the whole PC, so usage and extra time here are shared by every account.": "Les limites pour tous comptent pour tout le PC : l'utilisation et le temps supplémentaire sont donc partagés par tous les comptes."
 }

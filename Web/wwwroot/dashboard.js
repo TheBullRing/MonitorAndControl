@@ -312,6 +312,25 @@ function viewQuery() {
   return viewSid ? `?sid=${encodeURIComponent(viewSid)}` : '';
 }
 
+// Whether limits for everyone count each account's own time (false: the whole PC's time, whoever is selected).
+let limitsPerAccount = false;
+
+async function refreshLimitsCountMode() {
+  try {
+    const mode = await api('/api/limits/count-mode');
+    const perAccount = !!mode.perAccount && !mode.pending;
+    if (perAccount !== limitsPerAccount) {
+      limitsPerAccount = perAccount;
+      renderScopeNotes();
+    }
+  } catch { /* keeps the last known mode */ }
+}
+
+// The usage and extra time a limit is compared with: the selected account's, or the whole PC's.
+function limitQuery() {
+  return limitsPerAccount ? viewQuery() : '';
+}
+
 // With no account chosen, the busiest account's time is what a shared limit is compared with.
 function usedSeconds(u) {
   return u.highestAccountSeconds ?? u.totalSeconds;
@@ -441,6 +460,7 @@ function renderAccountBar() {
   accountChoices.forEach(a => add(a.sid, a.name));
   updateAccountBarVisibility();
   renderScopeNotes();
+  refreshLimitsCountMode();
 }
 
 // One line under each page title saying whose numbers the page shows.
@@ -453,12 +473,16 @@ function renderScopeNotes() {
   set('history-scope', viewSid
     ? t('Showing {name} only. Websites, shared groups and the hourly timeline still cover every account.', { name })
     : t('Showing every account added up. Choose an account above to see only its time.'));
-  set('extend-target', viewSid
-    ? t('Extra time goes to {name} only.', { name })
-    : t('Extra time goes to every account. Choose an account above to give it to one account.'));
-  set('limits-scope', viewSid
-    ? t('Usage and extra time below are for {name}. Each shared limit counts that account\'s own time.', { name })
-    : t('Showing the busiest account for each app. Choose an account above to see its own usage and to give it extra time.'));
+  set('extend-target', !limitsPerAccount
+    ? t('Extra time is shared by every account while limits count for the whole PC.')
+    : viewSid
+      ? t('Extra time goes to {name} only.', { name })
+      : t('Extra time goes to every account. Choose an account above to give it to one account.'));
+  set('limits-scope', !limitsPerAccount
+    ? t('Limits for everyone count the whole PC, so usage and extra time here are shared by every account.')
+    : viewSid
+      ? t('Usage and extra time below are for {name}. Each shared limit counts that account\'s own time.', { name })
+      : t('Showing the busiest account for each app. Choose an account above to see its own usage and to give it extra time.'));
 }
 
 function setViewAccount(sid) {
@@ -695,9 +719,10 @@ async function quickExtendUntilBedtime() {
 
 async function loadLiveToday() {
   try {
-    const usage = await api('/api/usage/today' + viewQuery());
+    await refreshLimitsCountMode();
+    const usage = await api('/api/usage/today' + limitQuery());
     const limits = await api('/api/limits');
-    const bonuses = await api('/api/bonus/today' + viewQuery());
+    const bonuses = await api('/api/bonus/today' + limitQuery());
     const list = document.getElementById('live-today-list');
     list.innerHTML = '';
     if (usage.length === 0) {
@@ -1217,12 +1242,13 @@ function fillAccountSelect(select, value) {
 
 async function loadLimits() {
   try {
+    await refreshLimitsCountMode();
     const [limits, known, today, mappings, bonuses, groups] = await Promise.all([
       api('/api/limits'),
       api('/api/apps'),
-      api('/api/usage/today' + viewQuery()),
+      api('/api/usage/today' + limitQuery()),
       api('/api/mappings'),
-      api('/api/bonus/today' + viewQuery()),
+      api('/api/bonus/today' + limitQuery()),
       api('/api/limit-groups'),
       loadAccountChoices()
     ]);
@@ -1294,8 +1320,8 @@ async function refreshVisibleLimitUsage() {
   try {
     const [limits, today, bonuses, groups] = await Promise.all([
       api('/api/limits'),
-      api('/api/usage/today' + viewQuery()),
-      api('/api/bonus/today' + viewQuery()),
+      api('/api/usage/today' + limitQuery()),
+      api('/api/bonus/today' + limitQuery()),
       api('/api/limit-groups')
     ]);
     const limitsByApp = new Map(limits.map(limit => [limit.appName.toLowerCase(), limit]));
